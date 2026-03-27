@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>FFH4X</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0d0d0d;
+    color: white;
+}
+
+#panel {
+    width: 320px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 15px;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    box-shadow: 0 0 20px #000;
+}
+
+h2 {
+    text-align: center;
+    color: #00ffcc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #555;
+}
+
+.slider {
+    width: 100%;
+}
+
+.status {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.hide-btn {
+    background: red;
+}
+
+.line {
+    height: 2px;
+    background: #00ffcc;
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="panel">
+    <h2>FFH4X</h2>
+
+    <button onclick="inject()">INJETAR</button>
+    <div class="status" id="status">Aguardando...</div>
+
+    <div class="line"></div>
+
+    <button onclick="toggleOption(this)">Cabeça</button>
+    <button onclick="toggleOption(this)">Pescoço</button>
+    <button onclick="toggleOption(this)">Peito</button>
+
+    <div class="line"></div>
+
+    <label>Precisão</label>
+    <input type="range" class="slider" onchange="resetInject()">
+
+    <label>Distância</label>
+    <input type="range" class="slider" onchange="resetInject()">
+
+    <label>ESP Linha</label>
+    <input type="range" class="slider" onchange="resetInject()">
+
+    <div class="line"></div>
+
+    <button class="hide-btn" onclick="hidePanel()">Esconder Painel</button>
+</div>
+
+<script>
+let injected = false;
+
+function inject() {
+    let status = document.getElementById("status");
+
+    status.innerText = "Injetando códigos...";
+    
+    setTimeout(() => {
+        status.innerText = "Códigos injetados com sucesso";
+        injected = true;
+    }, 5000);
+}
+
+function resetInject() {
+    if (injected) {
+        document.getElementById("status").innerText = "Aguardando...";
+        injected = false;
+    }
+}
+
+function toggleOption(btn) {
+    btn.classList.toggle("active");
+
+    if (injected) {
+        document.getElementById("status").innerText = "Aguardando...";
+        injected = false;
+    }
+}
+
+function hidePanel() {
+    document.getElementById("panel").style.display = "none";
+}
+
+// Linha tipo "procura do oponente" (visual fake)
+let line = document.createElement("div");
+line.style.position = "fixed";
+line.style.top = "50%";
+line.style.left = "0";
+line.style.width = "100%";
+line.style.height = "2px";
+line.style.background = "red";
+document.body.appendChild(line);
+</script>
+
+</body>
+</html>
